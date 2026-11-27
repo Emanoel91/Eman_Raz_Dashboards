@@ -13,6 +13,15 @@ st.set_page_config(
 
 BASE = Path(__file__).parent
 
+# لوگوی پلتفرم‌ها کنار لینک‌های هدر (کلید = همان نام لینک در JSON)
+ICONS = {
+    "X": "https://cdn.simpleicons.org/x/ffffff",
+    "GitHub": "https://cdn.simpleicons.org/github/ffffff",
+    "Dune": "https://www.google.com/s2/favicons?domain=dune.com&sz=64",
+    "LinkedIn": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg",
+    "Telegram": "https://cdn.simpleicons.org/telegram/26A5E4",
+}
+
 
 @st.cache_data
 def load_data():
@@ -46,11 +55,13 @@ st.markdown(
     .hero .tag {color: #A9B4FF; font-size: 1.15rem; margin-top: .3rem;}
     .hero .bio {color: #C9D0E8; margin-top: .8rem;}
     .social a {
-        display: inline-block; margin: .8rem .5rem 0 0; padding: .35rem .9rem;
+        display: inline-flex; align-items: center; gap: .45rem;
+        margin: .8rem .5rem 0 0; padding: .35rem .9rem;
         border-radius: 999px; border: 1px solid rgba(255,255,255,.25);
         color: #fff !important; text-decoration: none; font-size: .9rem;
     }
     .social a:hover {background: rgba(124,92,255,.35);}
+    .social img {width: 16px; height: 16px; object-fit: contain; border-radius: 3px;}
     .chip {
         display: inline-block; padding: .15rem .6rem; margin: 0 .3rem .3rem 0;
         border-radius: 999px; font-size: .75rem;
@@ -86,11 +97,14 @@ st.markdown(
 )
 
 # ---------- Hero ----------
-links_html = "".join(
-    f'<a href="{url}" target="_blank">{name}</a>'
-    for name, url in profile.get("links", {}).items()
-    if url
-)
+links_html = ""
+for name, url in profile.get("links", {}).items():
+    if not url:
+        continue
+    icon = ICONS.get(name)
+    icon_html = f'<img src="{icon}" alt="">' if icon else ""
+    links_html += f'<a href="{url}" target="_blank">{icon_html}<span>{escape(name)}</span></a>'
+
 avatar_html = (
     f'<img class="avatar" src="{profile["avatar"]}" alt="{escape(profile["name"])}">'
     if profile.get("avatar")
@@ -181,8 +195,17 @@ def render_grid(items, cols=3):
                 render_card(d)
 
 
-# ---------- Featured ----------
 filtering = bool(sel_chains or sel_topics or query)
+
+# ---------- New Dashboard (آخرین داشبورد بر اساس date) ----------
+dated = [d for d in dashboards if d.get("date")]
+latest = max(dated, key=lambda d: d["date"]) if dated else None
+if latest and not filtering:
+    st.subheader("🆕 New Dashboard")
+    render_grid([latest], cols=3)
+    st.divider()
+
+# ---------- Featured ----------
 featured = [d for d in dashboards if d.get("featured")]
 if featured and not filtering:
     st.subheader("⭐ Featured")
@@ -214,11 +237,18 @@ if contact:
         """,
         unsafe_allow_html=True,
     )
-    c1, c2, _ = st.columns([1.2, 1.2, 4])
+    c1, c2, c3, _ = st.columns([1.3, 1.6, 1.1, 2.5])
     c1.link_button(contact["button_label"], contact["button_url"], type="primary", use_container_width=True)
+    if contact.get("telegram_url"):
+        c2.link_button(
+            contact.get("telegram_label", "Message me on Telegram"),
+            contact["telegram_url"],
+            type="primary",
+            use_container_width=True,
+        )
     li = profile.get("links", {}).get("LinkedIn")
     if li:
-        c2.link_button("LinkedIn", li, use_container_width=True)
+        c3.link_button("LinkedIn", li, use_container_width=True)
 
 # ---------- Support / Tips ----------
 if support:
@@ -231,6 +261,6 @@ if support:
         for col, w in zip(cols, wallets[i : i + 2]):
             with col:
                 st.caption(f"🔹 {w['coin']}")
-                st.code(w["address"], language=None)  # آیکن کپی خودکار دارد
+                st.code(w["address"], language=None)
 
 st.caption("Built with Streamlit · Onchain data analytics by Eman Raz")
