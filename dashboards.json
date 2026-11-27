@@ -8,19 +8,20 @@
       "X": "https://x.com/0xeman_raz",
       "GitHub": "https://github.com/Emanoel91",
       "Dune": "https://dune.com/eman_raz",
-      "LinkedIn": "https://www.linkedin.com/in/eman-raz-5a8874394/"
+      "LinkedIn": "https://www.linkedin.com/in/eman-raz-5a8874394/",
+      "Telegram": "https://t.me/Eman_Raz"
     },
     "stats": [
-      {"label": "Years in onchain analytics", "value": "5+"},
-      {"label": "Flipside dashboards", "value": "~700"},
-      {"label": "Flipside rank", "value": "Top 20"}
+      {"label": "Years in onchain analytics", "value": "5+"}
     ]
   },
   "contact": {
     "title": "Need a custom dashboard?",
     "text": "Have a project and want a dashboard built around your protocol? Sitting on raw onchain data that deserves deep analysis? I turn raw data into clear, decision-ready insights, from tailored analytics dashboards to in-depth research for your ecosystem. Send me a message and let's talk.",
     "button_label": "Message me on X",
-    "button_url": "https://x.com/0xeman_raz"
+    "button_url": "https://x.com/0xeman_raz",
+    "telegram_label": "Message me on Telegram",
+    "telegram_url": "https://t.me/Eman_Raz"
   },
   "support": {
     "title": "Support my work",
@@ -38,9 +39,21 @@
   },
   "dashboards": [
     {
+      "title": "Squid Markets Dashboard",
+      "logo": "https://images.cryptorank.io/coins/150x150.squid1675241862798.png",
+      "description": "This dashboard shows how the Squid (QUID) token trades across centralized exchanges (CEXs).",
+      "url": "https://squid-markets-dashboard.streamlit.app/",
+      "github": "",
+      "chains": ["Multi-chain"],
+      "topics": ["Markets", "CEX"],
+      "tools": ["Streamlit"],
+      "image": "assets/squid-markets.png",
+      "date": "2026-11-14"
+    },
+    {
       "title": "Axelar Mega Dashboard",
       "logo": "https://images.cryptorank.io/coins/150x150.axelar1663924228506.png",
-      "description": "End-to-end visibility into the Axelar ecosystem.",
+      "description": "End-to-end visibility into the Axelar ecosystem: a unified platform for tracking, analyzing and evaluating all cross-chain activity across Axelar.",
       "url": "https://axelar.streamlit.app/",
       "github": "",
       "chains": ["Axelar"],
@@ -63,7 +76,7 @@
     },
     {
       "title": "Ink Chain",
-      "logo": "https://images.cryptorank.io/coins/ink1729850762329.png",
+      "logo": "https://polymarket-upload.s3.us-east-2.amazonaws.com/ink-fdv-above-one-day-after-launch-GWUvKMLWfZeY.png",
       "description": "A comprehensive review of the Ink blockchain.",
       "url": "https://ink-chain.streamlit.app/",
       "github": "",
