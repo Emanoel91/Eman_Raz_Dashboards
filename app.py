@@ -11,9 +11,7 @@ st.set_page_config(
 )
 
 BASE = Path(__file__).parent
-MAX_NEW = 3  # حداکثر تعداد داشبوردهای بخش New Dashboard
-
-# لوگوی پلتفرم‌ها کنار لینک‌های هدر (کلید = همان نام لینک در JSON)
+MAX_NEW = 3  
 ICONS = {
     "X": "https://cdn.simpleicons.org/x/ffffff",
     "GitHub": "https://cdn.simpleicons.org/github/ffffff",
@@ -35,7 +33,6 @@ dashboards = data["dashboards"]
 contact = data.get("contact")
 support = data.get("support")
 
-# جدیدترین داشبوردها (حداکثر ۳ تا) بر اساس فیلد date
 newest = sorted(
     [d for d in dashboards if d.get("date")],
     key=lambda d: d["date"],
@@ -199,9 +196,9 @@ def render_grid(items, cols=3):
 
 filtering = bool(sel_chains or sel_topics or query)
 
-# ---------- New Dashboard (حداکثر ۳ داشبورد اخیر) ----------
+# ---------- New Dashboard ----------
 if newest and not filtering:
-    st.subheader("🆕 New Dashboard")
+    st.subheader("🆕 New Dashboards")
     render_grid(newest, cols=3)
     st.divider()
 
