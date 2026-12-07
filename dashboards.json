@@ -39,16 +39,17 @@
   },
   "dashboards": [
     {
-      "title": "Variational — Platform Activity Dashboard",
+      "title": "Variational — Platform Activity",
       "logo": "https://images.cryptorank.io/coins/150x150.variational1729696909932.png",
       "description": "A comprehensive overview of Variational’s trading activity, liquidity, market dynamics, and user growth.",
       "url": "https://variational.streamlit.app/",
       "github": "",
-      "chains": ["Variational"],
-      "topics": ["Trading", "Liquidity"],
+      "chains": [],
+      "topics": ["Perpetual", "Derivatives", "Trading"],
       "tools": ["Streamlit"],
       "image": "assets/variational.png",
-      "date": "2026-12-07"
+      "date": "2026-12-07",
+      "featured": true
     },
     {
       "title": "Squid Markets Dashboard",
@@ -83,8 +84,7 @@
       "chains": ["Base"],
       "topics": ["Chain Overview"],
       "tools": ["Streamlit"],
-      "image": "assets/base-chain.png",
-      "featured": true
+      "image": "assets/base-chain.png"
     },
     {
       "title": "Ink Chain",
