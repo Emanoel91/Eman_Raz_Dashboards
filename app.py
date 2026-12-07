@@ -1,5 +1,4 @@
 import json
-from datetime import datetime, timedelta
 from html import escape
 from pathlib import Path
 
@@ -7,11 +6,12 @@ import streamlit as st
 
 st.set_page_config(
     page_title="Eman Raz | Onchain Dashboards",
-    page_icon="📊",
+    page_icon="https://pbs.twimg.com/profile_images/2060406047391559681/sA9zPNKM_400x400.jpg",
     layout="wide",
 )
 
 BASE = Path(__file__).parent
+MAX_NEW = 3  # حداکثر تعداد داشبوردهای بخش New Dashboard
 
 # لوگوی پلتفرم‌ها کنار لینک‌های هدر (کلید = همان نام لینک در JSON)
 ICONS = {
@@ -34,6 +34,14 @@ profile = data["profile"]
 dashboards = data["dashboards"]
 contact = data.get("contact")
 support = data.get("support")
+
+# جدیدترین داشبوردها (حداکثر ۳ تا) بر اساس فیلد date
+newest = sorted(
+    [d for d in dashboards if d.get("date")],
+    key=lambda d: d["date"],
+    reverse=True,
+)[:MAX_NEW]
+NEW_URLS = {d["url"] for d in newest}
 
 # ---------- Styles ----------
 st.markdown(
@@ -156,22 +164,16 @@ def matches(d):
     return True
 
 
-def is_new(d, days=30):
-    try:
-        return datetime.now() - datetime.fromisoformat(d["date"]) < timedelta(days=days)
-    except Exception:
-        return False
-
-
 def render_card(d):
     with st.container(border=True):
         img = d.get("image")
         if img and (BASE / img).exists():
             st.image(str(BASE / img), use_container_width=True)
-        chips = "".join(f'<span class="chip chain">{escape(c)}</span>' for c in d.get("chains", []))
-        chips += "".join(f'<span class="chip topic">{escape(t)}</span>' for t in d.get("topics", []))
-        if is_new(d):
+        chips = ""
+        if d["url"] in NEW_URLS:
             chips += '<span class="chip new">New</span>'
+        chips += "".join(f'<span class="chip chain">{escape(c)}</span>' for c in d.get("chains", []))
+        chips += "".join(f'<span class="chip topic">{escape(t)}</span>' for t in d.get("topics", []))
         logo_html = f'<img src="{d["logo"]}" alt="">' if d.get("logo") else ""
         st.markdown(
             f"""
@@ -197,12 +199,10 @@ def render_grid(items, cols=3):
 
 filtering = bool(sel_chains or sel_topics or query)
 
-# ---------- New Dashboard (آخرین داشبورد بر اساس date) ----------
-dated = [d for d in dashboards if d.get("date")]
-latest = max(dated, key=lambda d: d["date"]) if dated else None
-if latest and not filtering:
+# ---------- New Dashboard (حداکثر ۳ داشبورد اخیر) ----------
+if newest and not filtering:
     st.subheader("🆕 New Dashboard")
-    render_grid([latest], cols=3)
+    render_grid(newest, cols=3)
     st.divider()
 
 # ---------- Featured ----------
