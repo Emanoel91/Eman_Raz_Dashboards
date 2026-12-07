@@ -39,6 +39,18 @@
   },
   "dashboards": [
     {
+      "title": "Variational — Platform Activity Dashboard",
+      "logo": "https://images.cryptorank.io/coins/150x150.variational1729696909932.png",
+      "description": "A comprehensive overview of Variational’s trading activity, liquidity, market dynamics, and user growth.",
+      "url": "https://variational.streamlit.app/",
+      "github": "",
+      "chains": ["Variational"],
+      "topics": ["Trading", "Liquidity"],
+      "tools": ["Streamlit"],
+      "image": "assets/variational.png",
+      "date": "2026-12-07"
+    },
+    {
       "title": "Squid Markets Dashboard",
       "logo": "https://images.cryptorank.io/coins/150x150.squid1675241862798.png",
       "description": "This dashboard shows how the Squid (QUID) token trades across centralized exchanges (CEXs).",
