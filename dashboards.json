@@ -41,7 +41,7 @@
      {
       "title": "Metric",
       "logo": "https://images.cryptorank.io/coins/150x150.metric1792673928101.png",
-      "description": "Tracks Metric’s onchain liquidity, pool performance, LP yields, and trading activity across all supported EVM chains.",
+      "description": "Tracks Metric’s onchain liquidity, pool performance, LP yields, and trading activity.",
       "url": "https://metric-dashboard.streamlit.app/",
       "github": "",
       "chains": [],
