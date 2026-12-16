@@ -38,6 +38,18 @@
     ]
   },
   "dashboards": [
+     {
+      "title": "Metric",
+      "logo": "https://images.cryptorank.io/coins/150x150.metric1792673928101.png",
+      "description": "Tracks Metric’s onchain liquidity, pool performance, LP yields, and trading activity across all supported EVM chains.",
+      "url": "https://metric-dashboard.streamlit.app/",
+      "github": "",
+      "chains": [],
+      "topics": ["Exchange", "DEX", "Trading"],
+      "tools": ["Streamlit"],
+      "image": "assets/metric.png",
+      "date": "2026-12-16"
+    },
     {
       "title": "Variational — Platform Activity",
       "logo": "https://images.cryptorank.io/coins/150x150.variational1729696909932.png",
