@@ -39,6 +39,18 @@
   },
   "dashboards": [
      {
+      "title": "$BONK Markets Analytics",
+      "logo": "https://images.cryptorank.io/coins/150x150.bonk1672306100278.png",
+      "description": "Spot trading of BONK across exchanges: volume, market share, pairs, order-book liquidity, on-chain pools and daily history.",
+      "url": "https://bonk-memecoin.streamlit.app/",
+      "github": "",
+      "chains": [],
+      "topics": ["Memecoin", "Exchange", "Trading"],
+      "tools": ["Streamlit"],
+      "image": "assets/bonk-markets.png",
+      "date": "2026-12-25"
+    },
+     {
       "title": "Metric",
       "logo": "https://images.cryptorank.io/coins/150x150.metric1792673928101.png",
       "description": "Tracks Metric’s onchain liquidity, pool performance, LP yields, and trading activity.",
