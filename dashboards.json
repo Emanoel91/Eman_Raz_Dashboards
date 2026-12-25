@@ -41,7 +41,7 @@
      {
       "title": "$BONK Markets Analytics",
       "logo": "https://images.cryptorank.io/coins/150x150.bonk1672306100278.png",
-      "description": "Spot trading of BONK across exchanges: volume, market share, pairs, order-book liquidity, on-chain pools and daily history.",
+      "description": "Spot trading of BONK across exchanges: volume, market share, pairs, order-book liquidity... .",
       "url": "https://bonk-memecoin.streamlit.app/",
       "github": "",
       "chains": [],
